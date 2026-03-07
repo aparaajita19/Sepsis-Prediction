@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Sepsis Prediction Dashboard</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<style>
+
+#riskBarContainer{
+width:100%;
+height:25px;
+background:#eee;
+border-radius:10px;
+margin-top:10px;
+}
+
+#riskBar{
+height:100%;
+width:0%;
+background:green;
+border-radius:10px;
+transition:0.5s;
+}
+
+.highRisk{
+background:red !important;
+}
+
+</style>
+<body>
+<nav class="navbar">
+  <h2>Sepsis AI Monitor</h2>
+
+  <div class="navlinks">
+    <a href="index.html">Dashboard</a>
+    <a href="predict.html">Prediction</a>
+    <a href="analytics.html">Analytics</a>
+  </div>
+</nav>
+<h1>Sepsis Prediction System</h1>
+
+<div class="container">
+
+<h2>Enter Patient Data</h2>
+
+<input id="age" placeholder="Age">
+
+<input id="gender" placeholder="Gender">
+
+<input id="heart_rate" placeholder="Heart Rate">
+
+<input id="blood_pressure" placeholder="Blood Pressure">
+
+<input id="lactate" placeholder="Lactate">
+
+<input id="respiratory_rate" placeholder="Respiratory Rate">
+
+<button onclick="predict()">Predict Sepsis Risk</button>
+
+<h3>Prediction Result</h3>
+
+<div id="resultBox">
+
+<p id="risk">Risk Score:</p>
+<p id="label">Prediction:</p>
+
+<div id="riskBarContainer">
+<div id="riskBar"></div>
+</div>
+<h2>Patient Monitoring</h2>
+
+<div class="cardContainer">
+
+<div class="card">
+<h3>Heart Rate</h3>
+<p id="hr">95 bpm</p>
+</div>
+
+<div class="card">
+<h3>Blood Pressure</h3>
+<p id="bp">120</p>
+</div>
+
+<div class="card">
+<h3>Lactate</h3>
+<p id="lactateCard">2.3</p>
+</div>
+
+<div class="card">
+<h3>Respiratory Rate</h3>
+<p id="resp">22</p>
+</div>
+
+</div>
+
+<!-- ⭐ Added alert message -->
+<p id="alert"></p>
+<div id="riskBarContainer">
+<div id="riskBar"></div>
+</div>
+
+<p id="alert"></p>
+
+<h3>Model Explanation</h3>
+<div id="featureBox"></div>
+</div>
+
+</div>
+
+<div class="result">
+
+<h2>Prediction Result</h2>
+
+<p id="risk"></p>
+
+<p id="label"></p>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
